@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Swiss Rösti — Simple Recipe</title>
+    <meta name="description" content="A simple Swiss Rösti recipe with adjustable servings. Static HTML/CSS and vanilla JS." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to recipe</a>
+
+    <header class="site-header">
+      <div class="container header__inner">
+        <div class="header__copy">
+          <p class="eyebrow">Recipe</p>
+          <h1 class="site-title">Swiss Rösti</h1>
+          <p class="site-subtitle">Crispy outside. Tender inside. Minimal ingredients.</p>
+        </div>
+
+        <div class="header__actions">
+          <button class="print-btn" type="button" data-print aria-label="Print this recipe">Print recipe</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container" tabindex="-1">
+      <section class="hero" aria-labelledby="recipe-overview">
+        <figure class="media">
+          <img src="recipe.webp" alt="Swiss Rösti on a plate" loading="lazy" />
+          <figcaption class="media__caption">A classic Swiss potato rösti — best served hot and crisp.</figcaption>
+        </figure>
+
+        <div class="panel">
+          <h2 id="recipe-overview" class="h2">Overview</h2>
+
+          <dl class="facts" aria-label="Recipe facts">
+            <div class="facts__item">
+              <dt>Prep</dt>
+              <dd>10 min</dd>
+            </div>
+            <div class="facts__item">
+              <dt>Chill</dt>
+              <dd>1–2 hr (recommended)</dd>
+            </div>
+            <div class="facts__item">
+              <dt>Cook</dt>
+              <dd>20 min</dd>
+            </div>
+            <div class="facts__item">
+              <dt>Skill</dt>
+              <dd>Easy</dd>
+            </div>
+          </dl>
+
+          <p class="note">Rösti is simplest (and often best) with just potatoes, butter (or ghee), and salt. Chilling parboiled potatoes makes grating easier and helps crisping.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="ingredients">
+        <header class="card__header">
+          <div class="card__title">
+            <h2 id="ingredients" class="h2">Ingredients</h2>
+            <p class="card__subtitle">Adjust servings to scale quantities.</p>
+          </div>
+
+          <div class="servings" data-servings data-base-servings="2" aria-label="Servings control">
+            <span class="servings__label">Servings</span>
+
+            <div class="servings__controls" role="group" aria-label="Adjust servings">
+              <button class="icon-btn" type="button" data-action="decrease" aria-label="Decrease servings">
+                <span aria-hidden="true">−</span>
+              </button>
+
+              <output class="servings__value" id="servingsCount" aria-live="polite">2</output>
+
+              <button class="icon-btn" type="button" data-action="increase" aria-label="Increase servings">
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
+
+            <span class="sr-only" id="servingsLive" aria-live="polite"></span>
+          </div>
+        </header>
+
+        <div class="card__body">
+          <div class="ingredients-head" aria-hidden="true">
+            <span class="ingredients-head__amount">Amount</span>
+            <span class="ingredients-head__unit">Unit</span>
+            <span class="ingredients-head__name">Ingredient</span>
+          </div>
+
+          <ul class="ingredients" aria-label="Ingredient list">
+            <li class="ingredient" data-amount="450" data-unit="g" data-round="5" data-name="floury potatoes (e.g., Agria), parboiled and chilled">
+              <span class="ingredient__qty" aria-hidden="true"></span>
+              <span class="ingredient__unit" aria-hidden="true"></span>
+              <span class="ingredient__name">floury potatoes (e.g., Agria), parboiled and chilled</span>
+            </li>
+
+            <li class="ingredient" data-amount="60" data-unit="g" data-round="5" data-name="clarified butter or ghee (for frying)">
+              <span class="ingredient__qty" aria-hidden="true"></span>
+              <span class="ingredient__unit" aria-hidden="true"></span>
+              <span class="ingredient__name">clarified butter or ghee (for frying)</span>
+            </li>
+
+            <li class="ingredient" data-amount="1" data-unit="tsp" data-round="0.25" data-name="fine salt">
+              <span class="ingredient__qty" aria-hidden="true"></span>
+              <span class="ingredient__unit" aria-hidden="true"></span>
+              <span class="ingredient__name">fine salt</span>
+            </li>
+
+            <li class="ingredient" data-amount="0.25" data-unit="tsp" data-round="0.25" data-name="black pepper (optional)">
+              <span class="ingredient__qty" aria-hidden="true"></span>
+              <span class="ingredient__unit" aria-hidden="true"></span>
+              <span class="ingredient__name">black pepper (optional)</span>
+            </li>
+
+            <li class="ingredient" data-amount="1" data-unit="small" data-round="0.5" data-name-singular="onion, grated (optional)" data-name-plural="onions, grated (optional)">
+              <span class="ingredient__qty" aria-hidden="true"></span>
+              <span class="ingredient__unit" aria-hidden="true"></span>
+              <span class="ingredient__name">onion, grated (optional)</span>
+            </li>
+
+            <li class="ingredient" data-amount="2" data-unit="" data-round="1" data-name-singular="egg, fried (to serve, optional)" data-name-plural="eggs, fried (to serve, optional)">
+              <span class="ingredient__qty" aria-hidden="true"></span>
+              <span class="ingredient__unit" aria-hidden="true"></span>
+              <span class="ingredient__name">eggs, fried (to serve, optional)</span>
+            </li>
+          </ul>
+
+          <p class="hint">Tip: For extra crisp edges, cook in a well-heated pan and don’t skimp on the fat.</p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <section class="card" aria-labelledby="method">
+          <header class="card__header card__header--simple">
+            <h2 id="method" class="h2">Method</h2>
+          </header>
+
+          <div class="card__body">
+            <ol class="steps">
+              <li>
+                <strong>Parboil potatoes:</strong>
+                Boil potatoes (skin on) in salted water until just tender at the edges, about 8–10 minutes. Drain, cool, then chill 1–2 hours (or overnight).
+              </li>
+              <li>
+                <strong>Grate:</strong>
+                Peel (optional) and coarsely grate. Squeeze lightly if very wet. Season with salt (and pepper, if using). Mix in grated onion if desired.
+              </li>
+              <li>
+                <strong>Start cooking:</strong>
+                Heat a skillet over medium heat. Add about half the clarified butter/ghee. When shimmering, add potatoes and press into an even cake.
+              </li>
+              <li>
+                <strong>Crisp first side:</strong>
+                Cook undisturbed until golden-brown underneath, about 8–10 minutes. Press the edges down occasionally to help form a neat round.
+              </li>
+              <li>
+                <strong>Flip:</strong>
+                Slide rösti onto a plate. Add remaining fat to the pan, then flip rösti back in and cook the second side until crisp, 8–10 minutes.
+              </li>
+              <li>
+                <strong>Serve:</strong>
+                Slide onto a plate and serve immediately. Optional: top with fried eggs, cheese, or bacon.
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="notes">
+          <header class="card__header card__header--simple">
+            <h2 id="notes" class="h2">Notes</h2>
+          </header>
+
+          <div class="card__body">
+            <ul class="bullets">
+              <li>
+                <strong>Potatoes:</strong>
+                Floury/starchy varieties crisp well.
+              </li>
+              <li>
+                <strong>Chilling:</strong>
+                Helps the strands stay distinct and fry crisp.
+              </li>
+              <li>
+                <strong>Pan:</strong>
+                A heavy skillet (cast iron or steel) gives best browning.
+              </li>
+              <li>
+                <strong>Serving:</strong>
+                Works as a main or as a side with sausage or salad.
+              </li>
+            </ul>
+          </div>
+        </section>
+      </section>
+
+      <footer class="site-footer">
+        <p class="footer-text">Static recipe page. No external assets. Servings control updates ingredient quantities.</p>
+      </footer>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
